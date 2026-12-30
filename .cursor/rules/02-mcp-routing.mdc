@@ -1,0 +1,184 @@
+---
+description: Efficient MCP selection for AIVO
+alwaysApply: true
+---
+
+# AIVO MCP Routing
+
+## General Principles
+
+Use MCP tools only when required by the task.
+
+Prefer local repository inspection for:
+
+- Source code
+- Package dependencies
+- TypeScript errors
+- Unit tests
+- Build errors
+- Git diffs
+- Existing configuration
+
+Do not call MCP servers merely to increase confidence
+when sufficient evidence already exists.
+
+Avoid duplicate retrieval across MCP servers.
+
+## Cloudflare MCP
+
+Use for:
+
+- Cloudflare account resources
+- Workers configuration
+- D1 database resources
+- R2 storage resources
+- Workers AI capabilities
+- Deployment diagnostics
+- Cloudflare API documentation
+
+Prefer local CF CLI for:
+
+- Local development
+- Local builds
+- Local type generation
+- Existing project configuration inspection
+
+Never modify production resources without authorization.
+
+## Context7 MCP
+
+Use for:
+
+- Version-specific library APIs
+- Unfamiliar framework behavior
+- Migration documentation
+- Compatibility questions
+- Breaking changes
+
+Relevant libraries:
+
+- TypeScript
+- React
+- Expo
+- React Native
+- Hono
+- Zod
+- Vite
+- Vitest
+- Turborepo
+
+Do not use Context7 for:
+
+- Basic TypeScript syntax
+- Common JavaScript operations
+- Questions answerable from existing code
+- APIs already documented in the repository
+
+Prefer exact library versions from package.json.
+
+## Expo MCP
+
+Use for:
+
+- Expo SDK compatibility
+- React Native runtime diagnostics
+- iOS/Android simulator interaction
+- EAS Build investigation
+- Native module compatibility
+- Mobile UI verification
+
+Do not use Expo MCP for ordinary TypeScript logic
+that can be tested locally.
+
+## GitHub MCP
+
+Use for:
+
+- Pull request information
+- GitHub Actions status
+- CI failures
+- Repository issues
+- Remote branch information
+
+Prefer local Git CLI for:
+
+- git status
+- git diff
+- git log
+- Local branch inspection
+
+Respect the configured GitHub MCP permissions.
+
+Never bypass required checks or branch protection.
+
+## Playwright MCP
+
+Use for:
+
+- Web UI verification
+- Browser interaction
+- Accessibility inspection
+- Reproducing browser-specific issues
+- Visual behavior validation
+
+Do not invoke Playwright for:
+
+- Backend-only changes
+- Pure TypeScript logic
+- Unit-testable functions
+- Mobile native UI testing
+
+Prefer existing automated tests for repeatable
+regression verification.
+
+## Stitch MCP
+
+Stitch is the approved visual source of truth.
+
+Use for:
+
+- Retrieving approved screens
+- Reading design specifications
+- Extracting design tokens
+- Inspecting layouts
+- Retrieving approved assets
+- Comparing implementation with approved design
+
+Do not:
+
+- Generate replacement designs without authorization
+- Modify approved screens
+- Invent missing design decisions
+- Redesign components based on personal preference
+
+## MCP Selection Rules
+
+API implementation:
+
+- Local tools first
+- Context7 if documentation is needed
+- Cloudflare if platform resources are involved
+
+Mobile implementation:
+
+- Local tools first
+- Expo for runtime or native issues
+- Stitch for approved UI details
+
+Web implementation:
+
+- Local tools first
+- Stitch for design
+- Playwright for browser verification
+
+CI investigation:
+
+- GitHub MCP
+- Local tests after identifying the failure
+
+## Efficiency
+
+- Prefer one relevant MCP server per information need.
+- Use additional servers only when necessary.
+- Avoid retrieving the same documentation repeatedly.
+- Keep MCP outputs focused on the requested task.

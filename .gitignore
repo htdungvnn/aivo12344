@@ -86,6 +86,7 @@ Thumbs.db
 .cursor/cache/
 .cursor/logs/
 .cursor/skills/
+.cursor/mcp.json
 
 # Local examples
 /apps/mobile/example/

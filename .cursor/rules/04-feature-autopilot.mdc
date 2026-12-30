@@ -1,0 +1,379 @@
+---
+description: Autonomous feature development from specification documents
+alwaysApply: true
+---
+
+# AIVO Feature Autopilot
+
+## Trigger
+
+Activate this workflow when the user requests:
+
+- Build feature from docs/<feature>.md
+- Implement feature from docs/<feature>.md
+- Develop feature from specification
+- Build feature based on an existing document
+
+Treat the referenced document as the primary feature specification.
+
+## Objective
+
+Automatically orchestrate:
+
+1. Feature discovery
+2. Requirements clarification
+3. Specification completion
+4. Implementation planning
+5. Code implementation
+6. Testing and verification
+7. GitHub Flow completion
+
+Use installed Superpowers skills and available MCP servers
+according to their documented instructions.
+
+Do not duplicate skill implementations.
+
+---
+
+# Phase 1: Context Discovery
+
+Read the referenced feature document.
+
+Inspect:
+
+- AGENTS.md
+- Relevant Cursor rules
+- Existing feature implementation
+- Related shared contracts
+- Relevant tests
+- Existing architecture decisions
+- Approved Stitch designs when applicable
+
+Identify:
+
+- Implemented functionality
+- Missing functionality
+- Unresolved product decisions
+- Technical constraints
+- Dependencies
+- Cross-platform impact
+
+Do not perform unrelated repository exploration.
+
+## Skill Selection
+
+Use:
+
+- using-superpowers
+- brainstorming when feature decisions remain unresolved
+
+Follow each skill's actual trigger requirements.
+
+## MCP Selection
+
+Use:
+
+- Stitch for approved UI designs
+- Context7 for uncertain framework APIs
+- Cloudflare for platform-specific requirements
+- Expo for mobile-specific requirements
+
+Only invoke MCP when needed.
+
+---
+
+# Phase 2: Requirements Interview
+
+Analyze the feature specification for missing decisions.
+
+Evaluate relevant areas:
+
+1. User journeys
+2. Functional behavior
+3. UI interactions
+4. Data models
+5. API contracts
+6. Authentication and authorization
+7. Validation rules
+8. Error handling
+9. Loading and empty states
+10. AI behavior
+11. Persistence
+12. Security
+13. Edge cases
+14. Acceptance criteria
+
+Do not ask questions that have already been answered.
+
+Do not ask about routine implementation details.
+
+## Question Format
+
+Group related questions.
+
+For every important unresolved decision:
+
+Q1. [Question]
+
+A. [Option]
+B. [Option]
+C. [Option]
+
+Recommended: B
+
+Reason: [Concise explanation]
+
+User may answer:
+
+Q1: Recommended
+Q2: A
+Q3: Custom decision
+
+## Interview Completion
+
+Continue asking only when critical decisions remain unresolved.
+
+Stop interviewing when the specification is sufficiently
+complete to implement safely.
+
+Do not require the user to approve routine technical choices.
+
+---
+
+# Phase 3: Specification Finalization
+
+After receiving answers:
+
+1. Update the original feature document.
+2. Preserve existing approved decisions.
+3. Record new decisions.
+4. Remove resolved questions from the open-question list.
+5. Add missing acceptance criteria.
+6. Define affected components.
+7. Define relevant API contracts.
+8. Document edge cases.
+9. Identify remaining assumptions.
+
+Do not create a duplicate feature specification.
+
+Do not overwrite unrelated documentation.
+
+## Completion Criteria
+
+The specification must describe:
+
+- What the feature does
+- How users interact with it
+- What information appears
+- How the business logic works
+- How errors are handled
+- What data is persisted
+- How success is verified
+
+If a critical product decision remains unresolved,
+ask the user before implementation.
+
+---
+
+# Phase 4: Implementation Planning
+
+Use the appropriate Superpowers planning workflow.
+
+Relevant skills:
+
+- writing-plans
+- using-git-worktrees when required
+
+Create a focused implementation plan.
+
+The plan should identify:
+
+- Affected files
+- Implementation slices
+- Shared contracts
+- API changes
+- Web changes
+- Mobile changes
+- Tests
+- Dependencies
+- Verification commands
+
+Avoid unnecessary architecture redesign.
+
+Prefer small, independently verifiable slices.
+
+Reuse approved architecture and specifications.
+
+Do not repeat brainstorming after decisions are approved.
+
+---
+
+# Phase 5: Autonomous Implementation
+
+Execute the approved implementation plan.
+
+Relevant skills:
+
+- executing-plans
+- test-driven-development
+- systematic-debugging when failures occur
+- subagent-driven-development when appropriate
+- dispatching-parallel-agents when tasks are independent
+
+Follow mandatory skill checkpoints.
+
+## Implementation Rules
+
+- Work within the requested feature scope.
+- Reuse existing shared contracts.
+- Follow established project conventions.
+- Implement backend and clients consistently.
+- Preserve unrelated code.
+- Avoid unnecessary dependencies.
+- Avoid speculative abstractions.
+
+## Autonomous Execution
+
+Continue automatically when:
+
+- The next task is clearly defined.
+- Existing specifications answer the requirements.
+- The implementation choice is routine.
+- Tests can be executed safely.
+- No critical product decision is pending.
+
+Do not repeatedly ask:
+
+- Should I continue?
+- Should I implement the next slice?
+- Should I run tests?
+- Should I fix this type error?
+
+Perform these actions automatically when authorized.
+
+---
+
+# Phase 6: Verification
+
+Use:
+
+- verification-before-completion
+- systematic-debugging when verification fails
+
+Run relevant checks:
+
+- TypeScript typecheck
+- Unit tests
+- Integration tests
+- API contract tests
+- Build checks
+- Relevant UI verification
+
+Use MCP when appropriate:
+
+- Playwright for Web
+- Expo for Mobile
+- Cloudflare for platform diagnostics
+- GitHub for CI status
+
+Never claim verification without executing checks.
+
+Fix failures caused by the current implementation.
+
+Do not modify unrelated functionality to hide failures.
+
+---
+
+# Phase 7: Code Review
+
+Use relevant Superpowers review skills:
+
+- requesting-code-review
+- receiving-code-review
+
+Follow their documented requirements.
+
+Address actionable findings.
+
+Avoid redundant review cycles without new changes.
+
+---
+
+# Phase 8: GitHub Flow
+
+Use:
+
+- finishing-a-development-branch
+
+Follow repository workflow:
+
+1. Work on a feature branch.
+2. Preserve unrelated changes.
+3. Keep changes focused.
+4. Verify relevant checks.
+5. Prepare a pull request.
+6. Respect required CI checks.
+7. Follow branch protection rules.
+
+Do not bypass repository protections.
+
+Do not force-push, merge or deploy without authorization.
+
+Respect mandatory skill approval checkpoints.
+
+---
+
+# MCP Routing
+
+Select MCP based on the current task.
+
+| Task                     | Preferred MCP |
+| ------------------------ | ------------- |
+| Approved UI design       | Stitch        |
+| Framework documentation  | Context7      |
+| Cloudflare resources     | Cloudflare    |
+| Mobile runtime           | Expo          |
+| Web browser verification | Playwright    |
+| PR and CI                | GitHub        |
+
+Prefer local tools for:
+
+- Reading source code
+- Editing files
+- Typechecking
+- Running tests
+- Inspecting Git changes
+
+Do not invoke all MCP servers automatically.
+
+---
+
+# Efficiency Rules
+
+- Reuse available context.
+- Do not reread unchanged files unnecessarily.
+- Do not repeat completed discovery.
+- Do not re-ask approved decisions.
+- Avoid unnecessary subagents.
+- Avoid repeated successful tool calls.
+- Do not create duplicate documentation.
+- Keep implementation slices focused.
+
+Optimize for verified progress, not tool activity.
+
+---
+
+# Final Report
+
+Respond in Vietnamese.
+
+Include:
+
+1. Implemented functionality
+2. Updated specification
+3. Files changed
+4. Tests and verification results
+5. Remaining blockers
+6. PR and CI status
+
+Keep the report concise.

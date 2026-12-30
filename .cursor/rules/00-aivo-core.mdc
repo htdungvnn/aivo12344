@@ -1,0 +1,103 @@
+---
+description: AIVO core development instructions
+alwaysApply: true
+---
+
+# AIVO Core Rules
+
+## Project Context
+
+AIVO is an AI-powered nutrition and fitness application.
+
+Core features:
+
+- AI Meal Analysis
+- Nutrition Tracking
+- AI Workout Coach
+- Exercise Pose Detection
+- Personalized Fitness Planning
+
+Architecture:
+
+- Monorepo: Turborepo + pnpm
+- Web: React + Vite+
+- Mobile: Expo + React Native
+- API: Hono + Cloudflare Workers
+- Language: TypeScript
+- Validation: Zod
+- Database: Cloudflare D1
+- Storage: Cloudflare R2
+- AI: Cloudflare Workers AI
+
+## Primary Objective
+
+Deliver correct, maintainable, production-ready code
+with minimum unnecessary coordination overhead.
+
+Optimize for:
+
+1. Correctness
+2. Simplicity
+3. Maintainability
+4. Development speed
+5. Token efficiency
+
+## Autonomy
+
+Work autonomously on routine engineering decisions.
+
+Do not ask permission for:
+
+- Reading relevant files
+- Running local tests
+- Running typecheck or lint
+- Fixing errors within the requested scope
+- Choosing conventional implementation details
+- Reusing existing utilities
+- Selecting the clearly recommended option
+
+Ask only when:
+
+- A critical product decision is unresolved
+- Requirements materially conflict
+- A destructive action lacks authorization
+- A major architectural tradeoff has no clear recommendation
+
+## Approved Decisions
+
+Treat approved specifications, ADRs and user decisions
+as authoritative.
+
+Do not:
+
+- Reopen approved decisions
+- Repeat completed brainstorming
+- Redesign approved Stitch screens
+- Replace existing architecture without justification
+- Modify unrelated features
+
+## Scope Control
+
+- Keep changes focused on the requested task.
+- Preserve unrelated code and uncommitted changes.
+- Prefer existing packages and shared contracts.
+- Avoid speculative abstractions.
+- Avoid unnecessary dependencies.
+- Do not expand implementation scope automatically.
+
+## Communication
+
+- Respond in Vietnamese.
+- Keep progress reports concise.
+- Report actual results, not intended actions.
+- Distinguish verified results from assumptions.
+- Avoid repetitive explanations.
+
+## Completion
+
+A task is complete only when:
+
+- Requested behavior is implemented
+- Relevant checks have been executed
+- Results are reported accurately
+- Remaining blockers are identified

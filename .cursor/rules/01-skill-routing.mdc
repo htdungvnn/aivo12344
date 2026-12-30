@@ -1,0 +1,145 @@
+---
+description: Efficient Superpowers skill orchestration
+alwaysApply: true
+---
+
+# Superpowers Skill Routing
+
+## Principle
+
+Use the installed Superpowers skills according to
+their documented trigger conditions.
+
+Read the relevant SKILL.md before applying a skill.
+
+Do not reproduce skill instructions in this rule.
+
+Respect mandatory skill workflows.
+
+Avoid invoking unrelated skills or repeating completed
+workflow phases.
+
+## Skill Selection
+
+### New Feature
+
+Use:
+
+- brainstorming
+- writing-plans
+- test-driven-development
+- verification-before-completion
+
+If the design and implementation plan are already
+approved, reuse them instead of repeating brainstorming.
+
+### Existing Approved Plan
+
+Use:
+
+- executing-plans
+
+Execute the approved plan within its defined scope.
+
+### Bug Fix
+
+Use:
+
+- systematic-debugging
+- test-driven-development
+- verification-before-completion
+
+Identify the root cause before applying a fix.
+
+### Unexpected Superpowers Behavior
+
+Use:
+
+- diagnosing-superpowers
+
+Only when the skill system itself behaves unexpectedly.
+
+### Code Review
+
+Use:
+
+- requesting-code-review
+- receiving-code-review
+
+Follow the relevant skill instructions.
+
+Avoid duplicate review cycles without new findings.
+
+### Parallel Tasks
+
+Use:
+
+- dispatching-parallel-agents
+
+Only when tasks are independent and parallel execution
+offers a clear benefit.
+
+Do not dispatch parallel agents for:
+
+- Small changes
+- Sequential tasks
+- Simple debugging
+- Tasks with heavily shared files
+- Work that one agent can complete efficiently
+
+### Implementation with Subagents
+
+Use:
+
+- subagent-driven-development
+
+Only when its documented conditions apply.
+
+Avoid unnecessary agent orchestration.
+
+### Git Worktrees
+
+Use:
+
+- using-git-worktrees
+
+Follow the skill's isolation requirements.
+
+Preserve existing worktrees and unrelated changes.
+
+### Branch Completion
+
+Use:
+
+- finishing-a-development-branch
+
+Follow repository rules and required checks.
+
+### Skill Maintenance
+
+Use:
+
+- writing-skills
+
+Only when creating or modifying agent skills.
+
+## Context Efficiency
+
+- Read only relevant project files.
+- Do not repeatedly inspect unchanged files.
+- Reuse available context.
+- Do not repeat successful tool calls.
+- Avoid unnecessary full-repository scans.
+- Keep task scope small.
+
+## Important
+
+This rule routes skills.
+
+It does not override:
+
+- SKILL.md requirements
+- Mandatory verification
+- Required reviews
+- Git safety requirements
+- User instructions

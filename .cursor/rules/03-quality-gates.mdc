@@ -1,0 +1,97 @@
+---
+description: AIVO TypeScript quality and GitHub workflow
+alwaysApply: true
+---
+
+# AIVO Engineering Quality Gates
+
+## TypeScript
+
+- Use strict TypeScript.
+- Avoid any and unsafe type assertions.
+- Do not suppress errors with @ts-ignore.
+- Prefer inference when types are obvious.
+- Use explicit types at important public boundaries.
+- Reuse existing shared contracts.
+- Avoid duplicating domain models.
+
+## Runtime Validation
+
+Use Zod for external data boundaries.
+
+Examples:
+
+- API requests
+- API responses where validation is required
+- AI-generated structured data
+- Persisted data
+- External service responses
+
+Prefer deriving TypeScript types from existing Zod schemas.
+
+## Architecture
+
+- Keep business logic platform-independent.
+- Share reusable contracts through packages/.
+- Keep platform-specific adapters inside apps/.
+- Avoid circular dependencies.
+- Do not introduce abstractions without clear value.
+
+## Testing
+
+Use the existing test runner.
+
+Prioritize tests for:
+
+- Business rules
+- State machines
+- API contracts
+- Data validation
+- Persistence
+- Idempotency
+- Error handling
+
+Do not add tests that only duplicate implementation logic.
+
+## Verification
+
+After implementation, run relevant checks.
+
+Examples:
+
+pnpm --filter api typecheck
+pnpm --filter api test
+
+pnpm --filter web typecheck
+pnpm --filter web test
+
+For mobile, use the scripts available in its package.json.
+
+For shared packages, run their relevant checks.
+
+Do not run the entire monorepo test suite for every
+small isolated change unless dependencies require it.
+
+Never report checks as passing unless they actually ran.
+
+## GitHub Flow
+
+- Work on a feature branch.
+- Preserve unrelated changes.
+- Keep commits focused.
+- Follow repository PR conventions.
+- Respect branch protection.
+- Never bypass required CI checks.
+- Do not force-push or merge without authorization.
+
+## Completion Report
+
+Report only:
+
+1. Implemented changes
+2. Relevant files changed
+3. Tests and typecheck results
+4. Remaining blockers
+5. PR and CI status when applicable
+
+Keep reports concise and factual.

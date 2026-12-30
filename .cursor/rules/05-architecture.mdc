@@ -1,0 +1,166 @@
+---
+description: AIVO monorepo architecture and shared contract guidelines
+globs:
+  - "apps/**/*.{ts,tsx}"
+  - "packages/**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# AIVO Architecture Rules
+
+## Architecture
+
+AIVO uses:
+
+- Turborepo + pnpm
+- TypeScript
+- React Web
+- Expo React Native
+- Hono API on Cloudflare Workers
+- Cloudflare D1
+- Cloudflare R2
+- Zod contracts
+
+Verify actual dependencies and versions
+before making changes.
+
+## 1. Monorepo Boundaries
+
+apps/api:
+
+- HTTP routes
+- Authentication integration
+- Authorization
+- Database access
+- Cloudflare bindings
+- External service adapters
+
+apps/web:
+
+- React UI
+- Browser-specific integrations
+- Web navigation
+- Client-side state
+
+apps/mobile:
+
+- Expo UI
+- Native integrations
+- Mobile navigation
+- Camera and device capabilities
+
+packages:
+
+- Shared contracts
+- Domain types
+- Pure business logic
+- Platform-independent utilities
+
+Do not introduce Cloudflare-specific dependencies
+into platform-independent packages.
+
+## 2. Shared Contracts
+
+Web and Mobile must use compatible API contracts.
+
+Prefer:
+
+- Zod schemas
+- Inferred TypeScript types
+- Shared request/response models
+- Consistent error formats
+
+Avoid duplicating contracts between clients.
+
+Do not introduce breaking API changes without
+checking all affected consumers.
+
+## 3. Feature Modules
+
+Organize related code by feature when consistent
+with existing repository conventions.
+
+Examples:
+
+- auth
+- nutrition
+- meal
+- coach
+- workout
+- profile
+
+Keep feature boundaries clear.
+
+Do not create new packages or architectural layers
+without a concrete need.
+
+## 4. Data Ownership
+
+The API is authoritative for:
+
+- Authentication
+- Authorization
+- Persisted user data
+- Business invariants
+- Database transactions
+- Server-side validation
+
+Clients may validate for user experience,
+but server validation remains mandatory.
+
+Never trust client-supplied ownership identifiers.
+
+## 5. AI Integration
+
+AI output is untrusted external data.
+
+Requirements:
+
+- Validate structured output.
+- Handle invalid responses.
+- Handle timeouts and service failures.
+- Keep deterministic business rules outside AI prompts.
+- Avoid silently modifying user-approved data.
+- Preserve user overrides when required.
+
+For Nutrition:
+
+- AI analyzes food.
+- Users can review and correct results.
+- Nutrition calculations remain deterministic.
+- Do not introduce voice logging unless requested.
+
+## 6. UI Implementation
+
+Approved Stitch designs are authoritative.
+
+When implementing screens:
+
+1. Retrieve the relevant approved design.
+2. Reuse existing design tokens.
+3. Reuse existing components.
+4. Implement documented interactions.
+5. Cover loading, empty and error states.
+6. Verify the relevant platform.
+
+Do not redesign approved screens.
+
+## 7. Dependency Management
+
+Before introducing a dependency:
+
+1. Check existing dependencies.
+2. Prefer existing utilities.
+3. Verify compatibility.
+4. Evaluate bundle and runtime impact.
+5. Avoid duplicate libraries.
+
+Use pnpm workspace conventions.
+
+## 8. Scope Protection
+
+- Preserve unrelated changes.
+- Avoid unrelated refactoring.
+- Do not rewrite working modules unnecessarily.
+- Prefer small, reviewable changes.
+- Maintain backward compatibility where required.

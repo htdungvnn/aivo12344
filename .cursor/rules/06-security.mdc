@@ -1,0 +1,143 @@
+---
+description: AIVO security, authentication, privacy and data protection
+globs:
+  - "apps/api/**/*.{ts,tsx}"
+  - "apps/web/**/*auth*.{ts,tsx}"
+  - "apps/mobile/**/*auth*.{ts,tsx}"
+  - "packages/**/*auth*.{ts,tsx}"
+alwaysApply: false
+---
+
+# AIVO Security Rules
+
+## General Principles
+
+Apply least privilege and defense in depth.
+
+Never expose:
+
+- API secrets
+- OAuth client secrets
+- Session tokens
+- OTP values
+- Private user data
+- Cloudflare credentials
+
+Never commit credentials to Git.
+
+## 1. Authentication
+
+Use the project's approved Better Auth integration.
+
+Supported login methods:
+
+- Google OAuth
+- Facebook OAuth
+- Email OTP
+
+Do not introduce a separate registration flow.
+
+Follow the approved authentication specification.
+
+Do not invent unsupported authentication methods.
+
+## 2. OAuth Security
+
+- Validate OAuth state.
+- Use PKCE where applicable.
+- Validate redirect destinations.
+- Avoid open redirects.
+- Keep provider secrets server-side.
+- Use platform-appropriate OAuth flows.
+- Validate provider responses.
+
+Never trust authentication results supplied
+directly by the client.
+
+## 3. Email OTP
+
+Implement:
+
+- OTP expiration
+- Attempt limits
+- Resend throttling
+- Rate limiting
+- Replay protection
+- Secure token generation
+
+Do not log OTP values.
+
+Do not expose whether an email belongs to an
+existing account unless explicitly required.
+
+Do not hardcode unapproved OTP limits.
+
+## 4. Session Security
+
+- Use secure session handling.
+- Protect sensitive session credentials.
+- Enforce session expiration.
+- Support logout and revocation.
+- Validate sessions on protected API routes.
+- Apply CSRF protection where applicable.
+
+For Web:
+
+- Prefer secure HttpOnly cookies when compatible
+  with the approved architecture.
+
+For Mobile:
+
+- Use appropriate secure credential storage.
+- Do not persist secrets in AsyncStorage.
+
+## 5. Authorization
+
+Every protected resource must enforce authorization
+on the server.
+
+Examples:
+
+- Meal logs
+- Nutrition history
+- Workout plans
+- Health profiles
+- AI-generated recommendations
+
+Never rely only on client-side authorization.
+
+Never trust userId from request payloads
+as proof of ownership.
+
+## 6. Data Protection
+
+Collect and store only required data.
+
+For sensitive health-related information:
+
+- Enforce authenticated access.
+- Validate data ownership.
+- Avoid sensitive data in logs.
+- Apply retention rules when approved.
+- Avoid exposing private information in errors.
+
+## 7. File Upload Security
+
+For food photos and other uploads:
+
+- Validate file type.
+- Validate file size.
+- Reject unsupported formats.
+- Avoid trusting filename extensions.
+- Use controlled storage paths.
+- Prevent unauthorized file access.
+
+Do not assume AI image analysis is always accurate.
+
+## 8. AI Security
+
+Treat AI-generated responses as untrusted.
+
+- Validate output schemas.
+- Reject malformed structured output.
+- Avoid executing
