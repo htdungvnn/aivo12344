@@ -1,18 +1,36 @@
 # AIVO Authentication Specification
 
-**Status:** Draft for Feature Autopilot grilling. **Scope:** Web + Mobile + API. **Implementation status:** Not verified against the repository.
+**Status:** Approved for implementation (Phase B locked). **Scope:** Web + Mobile + API. **Implementation status:** Verified against repository 2026-12-30.
 
 ## 1. Goal
-Provide one secure, low-friction sign-in experience across AIVO Web and Mobile. Users can authenticate with Google, Facebook, or email one-time password (OTP). There is **no separate registration flow**: first-time account provisioning, if supported, happens as part of sign-in.
+Provide one secure, low-friction sign-in experience across AIVO Web and Mobile. Users can authenticate with Google, Facebook, or email one-time password (OTP). There is **no separate registration flow**: first-time account provisioning happens as part of sign-in.
 
 ## 2. Confirmed product decisions
-- Sign-in methods: **Google**, **Facebook**, **Email OTP**.
-- Authentication framework: **Better Auth**, subject to compatibility verification with the current Cloudflare Workers runtime and adapters.
-- No standalone **Register / Sign up** screen.
-- API: Hono on Cloudflare Workers.
-- Clients: React Web and Expo React Native Mobile, sharing one backend and common contracts.
-- Email delivery: Cloudflare Email service/integration, with exact provider and sending capability to be verified.
+- Sign-in methods: **Google**, **Facebook**, **Email OTP** on both Web and Mobile.
+- Authentication framework: **Better Auth** (Hono handler + Cloudflare D1 binding, `emailOTP` plugin).
+- First-time sign-in automatically creates an account; no standalone **Register / Sign up** screen.
+- API: Hono on Cloudflare Workers; Clients: React Web and Expo React Native Mobile, sharing one backend and common contracts.
+- Email delivery: **Cloudflare Email Sending** (Worker `send_email` binding `EMAIL`, with local/dev mock fallback when binding absent); verified sending domain must be configured before production.
 - Approved Stitch designs are the visual source of truth. Do not redesign approved login screens.
+- Account linking: never auto-merge ambiguous identities; require verified ownership.
+- Error copy/labels: Vietnamese-first (no new i18n framework).
+- Rollout: staging first; controlled production enablement. No deployment or production mutation without explicit authorization.
+
+### Decision register (locked 2026-12-30)
+| ID | Decision | Resolution |
+| --- | --- | --- |
+| AUTH-01 | First-time sign-in auto-creates account? | Yes, without separate registration UI. |
+| AUTH-02 | Google + Facebook on both Web and Mobile from MVP? | Yes, subject to provider credentials. |
+| AUTH-03 | Exact email sender/service? | Cloudflare Email Sending (`send_email` binding); sending domain verified before production. |
+| AUTH-04 | OTP policy? | 6 digits, 5 min TTL, 5 attempts/challenge, 60s resend throttle, rate limits per email/IP, hashed at rest, one-time consumption, generic responses. |
+| AUTH-05 | Account linking on duplicate email? | Require verified ownership; never auto-merge ambiguous identities. |
+| AUTH-06 | Session TTL / refresh / multi-device? | Better Auth defaults, explicit revocation on logout, documented TTL. |
+| AUTH-07 | Web domain/cookie & Mobile callback? | Environment-specific allowlisted origins/redirect URIs; `aivo://` deep-link scheme. |
+| AUTH-08 | Post-login destination? | Restore safe intended route; otherwise authenticated home. |
+| AUTH-09 | Error copy, localization, accessibility? | Vietnamese-first, approved Stitch UI, accessible states. |
+| AUTH-10 | Provider environments & rollout? | Staging first, then controlled production enablement. |
+| GAP-01 | Stitch approved screens unavailable | User to provide Stitch API key / export; UI must match approved screens before completion. |
+| GAP-02 | Cloudflare MCP scopes missing | User to grant D1/Workers/Email scopes; local-first D1 + mock email sender in the meantime, no production mutations. |
 
 ## 3. User-facing flows
 
@@ -38,7 +56,7 @@ Provide one secure, low-friction sign-in experience across AIVO Web and Mobile. 
 4. User enters the code; backend validates it and creates/refreshes a session.
 5. Provide resend, expiry, incorrect code, rate-limit and delivery-failure states.
 
-**Security defaults to propose, not yet approved:** 6-digit code, 5-minute validity, 60-second resend cooldown, 5 failed verification attempts per challenge, rate limits per email and IP, hashed OTP at rest, one-time consumption, and generic responses to avoid account enumeration. Final values must be agreed before implementation.
+**Security policy (approved):** 6-digit code, 5-minute validity, 60-second resend cooldown, 5 failed verification attempts per challenge, rate limits per email and IP, hashed OTP at rest, one-time consumption, and generic responses to avoid account enumeration.
 
 ## 4. Session lifecycle
 - Maintain one backend authority for identity, session issuance and revocation.
@@ -94,29 +112,19 @@ Do not invent custom endpoints when the installed Better Auth version already pr
 - Mobile: deep-link return, canceled provider login, app relaunch, secure session restoration and logout on device/simulator.
 - CI: relevant package typecheck, lint/check, tests and build must pass; report any external provider flow not tested.
 
-## 10. Open decisions: ask before implementation
-For each item, the agent must inspect existing code and approved designs first, then ask only what remains unresolved. Present 2–3 options and a recommendation.
+## 10. Open decisions: resolved
 
-| ID | Decision | Suggested direction |
-| --- | --- | --- |
-| AUTH-01 | Does first-time sign-in automatically create an account? | Yes, without a separate registration UI. |
-| AUTH-02 | Are Google and Facebook available on both Web and Mobile from MVP? | Yes if provider configuration and approved UI support them. |
-| AUTH-03 | Exact email sender/service and verified sending domain? | Reuse existing Cloudflare integration; verify deliverability before launch. |
-| AUTH-04 | OTP length, TTL, attempts, resend and abuse thresholds? | Start from proposed security defaults; validate operational requirements. |
-| AUTH-05 | Account linking when the same email appears across providers? | Require verified ownership; never auto-merge ambiguous identities. |
-| AUTH-06 | Session TTL, refresh, remember-me and multi-device policy? | Prefer Better Auth defaults with explicit revocation and documented TTL. |
-| AUTH-07 | Web domain/cookie policy and Mobile OAuth callback/deep-link scheme? | Use environment-specific allowlisted origins and redirect URIs. |
-| AUTH-08 | Post-login destination and onboarding requirements? | Restore safe intended route; otherwise home; separate onboarding if needed. |
-| AUTH-09 | Error copy, localization and accessibility details? | Vietnamese-first, approved Stitch UI and accessible states. |
-| AUTH-10 | Provider test credentials, environments and rollout plan? | Staging first, then controlled production enablement. |
+All AUTH-01..AUTH-10 decisions are locked in section 2. No open product decisions remain for the backend slice.
 
 ## 11. Feature Autopilot execution protocol
-1. Inspect auth-related packages, Better Auth version, Hono routes, Cloudflare bindings, Expo linking, React routing and approved Stitch assets.
-2. Produce a gap report and grouped, numbered questions from section 10 plus any codebase-specific blockers. Do not ask questions already answered by code/spec.
-3. Accept responses by ID or `all recommended`; record decisions and update this spec.
-4. Once material decisions are resolved, plan small slices: contracts/integration, backend/session/OTP, Web UI, Mobile UI, tests and E2E.
-5. Implement using applicable Superpowers skills, verify each slice and preserve unrelated work.
-6. Use feature branch + PR; do not bypass CI, merge or deploy without authorization.
+1. Implementation order (dependency-driven):
+   - Slice 1: shared auth contracts (`packages/auth-contracts`) + API Better Auth integration, D1 binding/migrations, email OTP sender adapter, error mapping, rate limiting, tests.
+   - Slice 2: Web auth screens, session-aware routing, OAuth callbacks, OTP flow, accessible states (pending approved Stitch assets).
+   - Slice 3: Mobile Expo auth screens, deep-link OAuth return, secure session storage, logout (pending approved Stitch assets).
+   - Slice 4: integration/E2E verification, CI checks, staging rollout (authorized separately).
+2. Each slice must pass its focused typecheck and tests before the next.
+3. Preserve unrelated changes; no production deployment or Cloudflare mutation without authorization.
+4. Work on a feature branch + PR; do not bypass required CI checks.
 
 ## 12. Out of scope unless explicitly added
 - Separate registration form.

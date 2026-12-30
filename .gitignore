@@ -90,3 +90,4 @@ Thumbs.db
 
 # Local examples
 /apps/mobile/example/
+.pnpm-store/

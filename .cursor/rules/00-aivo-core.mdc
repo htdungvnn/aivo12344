@@ -101,3 +101,66 @@ A task is complete only when:
 - Relevant checks have been executed
 - Results are reported accurately
 - Remaining blockers are identified
+
+## Anti-Loop and Retry Policy
+
+### Tool Execution
+
+- Never repeat a successful tool call without a concrete reason.
+- Before retrying a failed command, inspect its exit code and error output.
+- Retry only when a specific corrective change has been made.
+- Do not retry the same command with equivalent arguments.
+- Maximum 2 attempts per failure hypothesis.
+- Maximum 3 installation attempts per dependency task.
+- Stop retrying when the failure cause remains unchanged.
+
+### Dependency Installation
+
+Before installing packages:
+
+1. Inspect package.json and pnpm-lock.yaml.
+2. Check whether the dependency already exists.
+3. Identify the correct workspace package.
+4. Use the existing pnpm configuration.
+5. Run one targeted installation.
+
+If installation fails:
+
+1. Capture the exact error.
+2. Identify the probable root cause.
+3. Apply one justified correction.
+4. Retry once.
+
+Do not:
+
+- Repeatedly change pnpm store directories.
+- Create alternative stores without evidence.
+- Repeatedly switch between online and offline installation.
+- Delete pnpm-lock.yaml to fix installation failures.
+- Remove node_modules or pnpm store without authorization.
+- Reinstall dependencies already satisfied.
+
+### Blocker Escalation
+
+If the dependency installation still fails:
+
+1. Stop installation attempts.
+2. Preserve existing repository state.
+3. Record the failed command and exact error.
+4. Explain the blocker concisely.
+5. Continue independent implementation tasks when safe.
+6. Ask the user only when external action is required.
+
+### Progress Efficiency
+
+Optimize for meaningful verified progress.
+
+Do not confuse repeated tool activity with progress.
+
+Avoid:
+
+- Repeated environment inspection
+- Repeated planning
+- Duplicate code reviews
+- Unnecessary subagents
+- Repeated dependency installation
